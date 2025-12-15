@@ -161,6 +161,16 @@
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--dark);
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+            border-radius: 8px;
+        }
+
+        .mobile-menu-btn:active {
+            background: var(--light);
         }
 
         /* Hero Section */
@@ -788,17 +798,21 @@
 
         /* Mobile Menu */
         .mobile-menu {
-            display: none;
             position: fixed;
             top: 0;
-            left: 0;
             right: 0;
-            bottom: 0;
+            width: 85%;
+            max-width: 320px;
+            height: 100%;
             background: white;
-            z-index: 999;
-            padding: 6rem 2rem 2rem;
+            z-index: 9999;
+            padding: 1.5rem;
+            padding-top: 4rem;
             transform: translateX(100%);
             transition: transform 0.3s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
         }
 
         .mobile-menu.active {
@@ -807,39 +821,993 @@
 
         .mobile-menu .nav-links {
             flex-direction: column;
-            align-items: center;
-            gap: 2rem;
+            align-items: stretch;
+            gap: 0;
+            width: 100%;
+            display: flex;
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .mobile-menu .nav-links li {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu .nav-links li:first-child {
+            border-top: 1px solid #eee;
         }
 
         .mobile-menu .nav-links a {
-            font-size: 1.25rem;
+            font-size: 1rem;
+            display: block;
+            padding: 1rem 0.5rem;
+            text-align: left;
+            -webkit-tap-highlight-color: transparent;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .mobile-menu .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu .nav-links a:active {
+            background: var(--light);
         }
 
         .mobile-menu .nav-buttons {
             margin-top: 2rem;
             flex-direction: column;
             width: 100%;
+            gap: 1rem;
+            display: flex;
         }
 
         .mobile-menu .btn {
             width: 100%;
             text-align: center;
+            padding: 1rem;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .mobile-close {
             position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            font-size: 1.5rem;
-            background: none;
+            top: 1rem;
+            right: 1rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: var(--light);
             border: none;
+            border-radius: 50%;
             cursor: pointer;
+            color: var(--dark);
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10000;
         }
 
-        /* Responsive Design */
-        @media (max-width: 1024px) {
+        .mobile-close:active {
+            background: #e2e8f0;
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Menu Header */
+        .mobile-menu-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu-header .logo {
+            font-size: 1.5rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: var(--light);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.15);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .category-icon.dev { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .category-icon.design { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .category-icon.business { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .category-icon.marketing { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        .category-icon.data { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .category-icon.language { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+        .category-icon.photo { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; }
+        .category-icon.music { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+
+        .category-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--darker);
+        }
+
+        .category-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Instructors Section */
+        .instructors {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+        }
+
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .instructor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .instructor-image {
+            width: 120px;
+            height: 120px;
+            margin: 2rem auto 1rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--primary);
+            padding: 3px;
+        }
+
+        .instructor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .instructor-info {
+            padding: 0 1.5rem 2rem;
+        }
+
+        .instructor-info h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--darker);
+            margin-bottom: 0.25rem;
+        }
+
+        .instructor-info .role {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .instructor-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .instructor-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .instructor-stats div {
+            text-align: center;
+        }
+
+        .instructor-stats strong {
+            display: block;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .instructor-stats span {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .instructor-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .instructor-social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .instructor-social a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--light);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.featured {
+            background: var(--darker);
+            color: white;
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .pricing-card .price-desc {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        .pricing-features li.disabled {
+            opacity: 0.5;
+        }
+
+        .pricing-features li.disabled i {
+            color: var(--gray);
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        .pricing-card.featured .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Learning Path Section */
+        .learning-path {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .learning-path .section-header h2 {
+            color: white;
+        }
+
+        .learning-path .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .path-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .path-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .path-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .path-step-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .path-step h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .path-step p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Counter Section */
+        .stats-section {
+            padding: 5rem 2rem;
+            background: var(--darker);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stats-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stats-item .number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-item .label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--darker);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            padding: 0 2rem 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Partners/Brands Section */
+        .partners {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .partners h3 {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            opacity: 0.6;
+        }
+
+        .partners-logos i {
+            font-size: 3rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .partners-logos i:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .newsletter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--darker);
+        }
+
+        .newsletter p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--primary);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Upcoming Events */
+        .events {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-date {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .event-date .day {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .event-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--darker);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .event-meta i {
+            color: var(--primary);
+        }
+
+        /* Blog Preview Section */
+        .blog-preview {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .blog-content h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--darker);
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .blog-card:hover .blog-content h3 {
+            color: var(--primary);
+        }
+
+        .blog-content p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .blog-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+
+        .blog-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Achievements/Badges */
+        .achievements {
+            padding: 5rem 2rem;
+            background: var(--darker);
+            color: white;
+        }
+
+        .achievements .section-header h2 {
+            color: white;
+        }
+
+        .achievements .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .badges-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .badge-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .badge-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-item p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ============================================
+           COMPREHENSIVE RESPONSIVE DESIGN
+           ============================================ */
+
+        /* Extra Large Screens (1400px+) */
+        @media (min-width: 1400px) {
+            .section-container {
+                max-width: 1400px;
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+        }
+
+        /* Large Laptops (1200px - 1399px) */
+        @media (max-width: 1399px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero-container {
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .pricing-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        /* Medium Laptops / Small Laptops (1024px - 1199px) */
+        @media (max-width: 1199px) {
+            .nav-links {
+                gap: 1.25rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 0.65rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
             .hero h1 {
                 font-size: 2.75rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.25rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instructors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .path-timeline {
+                gap: 1rem;
+            }
+
+            .path-step p {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Tablets Landscape / Small Laptops (992px - 1023px) */
+        @media (max-width: 1023px) {
+            .hero h1 {
+                font-size: 2.5rem;
             }
 
             .hero-container {
@@ -873,60 +1841,542 @@
                 display: none;
             }
 
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instructors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .pricing-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1.02);
+            }
+
             .footer-container {
                 grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 768px) {
+        /* Tablets Portrait (768px - 991px) */
+        @media (max-width: 991px) {
             .nav-links, .nav-buttons {
                 display: none;
             }
 
             .mobile-menu-btn {
-                display: block;
+                display: flex;
             }
 
-            .mobile-menu {
-                display: block;
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
             }
 
             .hero {
-                padding: 7rem 1.5rem 3rem;
+                padding: 7rem 1.5rem 4rem;
             }
 
             .hero h1 {
-                font-size: 2rem;
+                font-size: 2.25rem;
             }
 
             .hero p {
                 font-size: 1rem;
             }
 
-            .hero-stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-
             .section-header h2 {
                 font-size: 2rem;
             }
 
-            .features-grid, .courses-grid, .testimonials-grid {
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            .features, .courses, .materials, .testimonials,
+            .categories, .instructors, .pricing, .events,
+            .blog-preview, .achievements, .faq {
+                padding: 4rem 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .feature-card {
+                padding: 2rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .materials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .category-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .category-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .instructors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
                 grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+                order: -1;
+            }
+
+            .pricing-card .price {
+                font-size: 3rem;
+            }
+
+            .path-timeline {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .path-timeline::before {
+                display: none;
+            }
+
+            .path-step {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 1.5rem;
+            }
+
+            .path-step-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+
+            .stats-item .number {
+                font-size: 2.5rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                flex-direction: row;
+            }
+
+            .badges-grid {
+                gap: 1rem;
+            }
+
+            .badge-item {
+                min-width: 150px;
+                padding: 1.5rem;
+            }
+
+            .badge-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .faq-question {
+                padding: 1.25rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer p {
+                padding: 0 1.5rem 1.25rem;
+            }
+
+            .newsletter {
+                padding: 4rem 1.5rem;
+            }
+
+            .newsletter h2 {
+                font-size: 1.75rem;
+            }
+
+            .newsletter-form {
+                flex-direction: row;
+            }
+
+            .partners {
+                padding: 3rem 1.5rem;
+            }
+
+            .partners-logos {
+                gap: 2rem;
+            }
+
+            .partners-logos i {
+                font-size: 2.5rem;
+            }
+
+            .cta {
+                padding: 4rem 1.5rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .footer {
+                padding: 3rem 1.5rem 1.5rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Large Mobile / Small Tablets (576px - 767px) */
+        @media (max-width: 767px) {
+            .hero {
+                padding: 6rem 1.25rem 3rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero-stats {
+                flex-direction: row;
+                justify-content: center;
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+
+            .hero-image {
+                max-width: 100%;
+            }
+
+            .hero-image img {
+                border-radius: 15px;
+            }
+
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+
+            .section-header p {
+                font-size: 0.9rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 1.75rem;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
             }
 
             .courses-grid {
                 grid-template-columns: 1fr;
             }
 
+            .course-image {
+                height: 180px;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .material-card {
+                padding: 1.25rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .category-card {
+                padding: 1.25rem 1rem;
+            }
+
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .category-card h3 {
+                font-size: 1rem;
+            }
+
+            .category-card p {
+                font-size: 0.8rem;
+            }
+
+            .learning-path {
+                padding: 4rem 1.25rem;
+            }
+
+            .path-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .path-step-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 1.5rem;
+            }
+
+            .path-step h3 {
+                font-size: 1.1rem;
+            }
+
+            .instructors-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .instructor-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .stats-section {
+                padding: 3rem 1.25rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .stats-item i {
+                font-size: 2rem;
+            }
+
+            .stats-item .number {
+                font-size: 2rem;
+            }
+
+            .stats-item .label {
+                font-size: 0.85rem;
+            }
+
+            .pricing-grid {
+                max-width: 100%;
+            }
+
+            .pricing-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .pricing-card .price {
+                font-size: 2.75rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .event-date {
+                margin: 0 auto;
+            }
+
+            .event-meta {
+                justify-content: center;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-image {
+                height: 180px;
+            }
+
+            .achievements {
+                padding: 4rem 1.25rem;
+            }
+
+            .badges-grid {
+                gap: 0.75rem;
+            }
+
+            .badge-item {
+                min-width: calc(50% - 0.5rem);
+                padding: 1.25rem 0.75rem;
+                flex: 1 1 calc(50% - 0.5rem);
+            }
+
+            .badge-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.25rem;
+            }
+
+            .badge-item h4 {
+                font-size: 0.9rem;
+            }
+
+            .badge-item p {
+                font-size: 0.75rem;
+            }
+
+            .faq-container {
+                padding: 0;
+            }
+
+            .faq-question {
+                padding: 1rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+            .faq-answer p {
+                padding: 0 1.25rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+            }
+
+            .partners-logos {
+                gap: 1.5rem;
+            }
+
+            .partners-logos i {
+                font-size: 2rem;
+            }
+
             .cta h2 {
                 font-size: 1.75rem;
+            }
+
+            .cta p {
+                font-size: 1rem;
+            }
+
+            .cta .btn {
+                padding: 0.875rem 2rem;
+                font-size: 1rem;
             }
 
             .footer-container {
                 grid-template-columns: 1fr;
                 text-align: center;
+                gap: 2rem;
             }
 
             .footer-brand {
@@ -935,36 +2385,663 @@
                 align-items: center;
             }
 
+            .footer-brand p {
+                max-width: 100%;
+            }
+
             .footer-social {
                 justify-content: center;
+            }
+
+            .footer-links ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem 1.5rem;
+            }
+
+            .footer-links li {
+                margin-bottom: 0;
             }
 
             .footer-bottom {
                 flex-direction: column;
                 text-align: center;
+                gap: 0.5rem;
             }
         }
 
-        @media (max-width: 480px) {
+        /* Mobile Devices (480px - 575px) */
+        @media (max-width: 575px) {
+            .nav-container {
+                padding: 0.875rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.35rem;
+            }
+
+            .logo i {
+                font-size: 1.5rem;
+            }
+
+            .mobile-menu-btn {
+                font-size: 1.35rem;
+            }
+
+            .hero {
+                padding: 5.5rem 1rem 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.7rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
             .hero-buttons {
                 flex-direction: column;
                 width: 100%;
+                gap: 0.75rem;
             }
 
             .hero-buttons .btn {
                 width: 100%;
                 text-align: center;
+                padding: 0.875rem 1.5rem;
+            }
+
+            .hero-stats {
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.35rem;
+            }
+
+            .features, .courses, .materials, .testimonials,
+            .categories, .instructors, .pricing, .events,
+            .blog-preview, .achievements, .faq {
+                padding: 3rem 1rem;
+            }
+
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header p {
+                font-size: 0.85rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.35rem;
+                border-radius: 15px;
+            }
+
+            .feature-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .feature-card p {
+                font-size: 0.85rem;
+            }
+
+            .course-content {
+                padding: 1.25rem;
+            }
+
+            .course-meta {
+                font-size: 0.8rem;
+                gap: 0.75rem;
+            }
+
+            .course-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .course-content p {
+                font-size: 0.85rem;
             }
 
             .course-footer {
                 flex-direction: column;
                 gap: 1rem;
-                align-items: flex-start;
+                align-items: stretch;
+            }
+
+            .course-price {
+                font-size: 1.35rem;
+                text-align: center;
             }
 
             .btn-enroll {
                 width: 100%;
                 text-align: center;
+                padding: 0.75rem;
+            }
+
+            .material-card {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .material-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .material-info h4 {
+                font-size: 0.95rem;
+            }
+
+            .material-info p {
+                font-size: 0.8rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .category-card {
+                padding: 1rem 0.75rem;
+            }
+
+            .category-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .category-card h3 {
+                font-size: 0.9rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .category-card p {
+                font-size: 0.75rem;
+            }
+
+            .learning-path {
+                padding: 3rem 1rem;
+            }
+
+            .path-step-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.35rem;
+            }
+
+            .path-step h3 {
+                font-size: 1rem;
+            }
+
+            .path-step p {
+                font-size: 0.85rem;
+            }
+
+            .instructor-card {
+                padding-bottom: 1.5rem;
+            }
+
+            .instructor-image {
+                width: 90px;
+                height: 90px;
+                margin: 1.5rem auto 1rem;
+            }
+
+            .instructor-info {
+                padding: 0 1.25rem 0;
+            }
+
+            .instructor-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .instructor-info .role {
+                font-size: 0.85rem;
+            }
+
+            .instructor-info p {
+                font-size: 0.85rem;
+            }
+
+            .instructor-stats {
+                gap: 1.5rem;
+            }
+
+            .instructor-stats strong {
+                font-size: 1.1rem;
+            }
+
+            .instructor-stats span {
+                font-size: 0.75rem;
+            }
+
+            .stats-section {
+                padding: 2.5rem 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+
+            .stats-item i {
+                font-size: 1.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .stats-item .number {
+                font-size: 1.75rem;
+            }
+
+            .stats-item .label {
+                font-size: 0.8rem;
+            }
+
+            .pricing-card {
+                padding: 1.75rem 1.25rem;
+                border-radius: 20px;
+            }
+
+            .pricing-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .pricing-card h3 {
+                font-size: 1.25rem;
+            }
+
+            .pricing-card .price {
+                font-size: 2.5rem;
+            }
+
+            .pricing-features li {
+                font-size: 0.9rem;
+                padding: 0.6rem 0;
+            }
+
+            .testimonial-card {
+                padding: 1.25rem;
+            }
+
+            .testimonial-text {
+                font-size: 0.95rem;
+            }
+
+            .testimonial-avatar {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .testimonial-info h4 {
+                font-size: 0.95rem;
+            }
+
+            .event-date {
+                width: 70px;
+                height: 70px;
+            }
+
+            .event-date .day {
+                font-size: 1.5rem;
+            }
+
+            .event-date .month {
+                font-size: 0.75rem;
+            }
+
+            .event-info h4 {
+                font-size: 1rem;
+            }
+
+            .event-info p {
+                font-size: 0.85rem;
+            }
+
+            .event-meta {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .blog-content {
+                padding: 1.25rem;
+            }
+
+            .blog-meta {
+                font-size: 0.8rem;
+            }
+
+            .blog-content h3 {
+                font-size: 1.05rem;
+            }
+
+            .blog-content p {
+                font-size: 0.85rem;
+            }
+
+            .badges-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .badge-item {
+                min-width: auto;
+                padding: 1rem 0.5rem;
+            }
+
+            .badge-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+            }
+
+            .badge-item h4 {
+                font-size: 0.85rem;
+            }
+
+            .badge-item p {
+                font-size: 0.7rem;
+            }
+
+            .faq-item {
+                border-radius: 12px;
+            }
+
+            .faq-question {
+                padding: 1rem;
+                font-size: 0.875rem;
+            }
+
+            .faq-question i {
+                font-size: 0.875rem;
+            }
+
+            .faq-answer p {
+                padding: 0 1rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .partners {
+                padding: 2.5rem 1rem;
+            }
+
+            .partners h3 {
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+            }
+
+            .partners-logos {
+                gap: 1.25rem;
+            }
+
+            .partners-logos i {
+                font-size: 1.75rem;
+            }
+
+            .newsletter {
+                padding: 3rem 1rem;
+            }
+
+            .newsletter h2 {
+                font-size: 1.5rem;
+            }
+
+            .newsletter p {
+                font-size: 0.9rem;
+            }
+
+            .newsletter-form input {
+                padding: 0.875rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+            .newsletter-form button {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .cta {
+                padding: 3rem 1rem;
+            }
+
+            .cta h2 {
+                font-size: 1.5rem;
+            }
+
+            .cta p {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta .btn {
+                padding: 0.875rem 1.75rem;
+                font-size: 0.95rem;
+            }
+
+            .footer {
+                padding: 2.5rem 1rem 1.25rem;
+            }
+
+            .footer-brand .logo {
+                font-size: 1.35rem;
+            }
+
+            .footer-brand p {
+                font-size: 0.85rem;
+            }
+
+            .footer-social a {
+                width: 36px;
+                height: 36px;
+            }
+
+            .footer-links h4 {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .footer-links a {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Extra Small Mobile (below 380px) */
+        @media (max-width: 379px) {
+            .nav-container {
+                padding: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 5rem 0.75rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+            }
+
+            .stat-number {
+                font-size: 1.2rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.35rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .category-card {
+                padding: 0.875rem 0.5rem;
+            }
+
+            .category-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .category-card h3 {
+                font-size: 0.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stats-item .number {
+                font-size: 1.5rem;
+            }
+
+            .pricing-card .price {
+                font-size: 2rem;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .badge-item {
+                padding: 0.875rem 0.5rem;
+            }
+
+            .badge-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .partners-logos i {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .feature-card:hover,
+            .course-card:hover,
+            .material-card:hover,
+            .category-card:hover,
+            .instructor-card:hover,
+            .pricing-card:hover,
+            .event-card:hover,
+            .blog-card:hover,
+            .testimonial-card:hover,
+            .badge-item:hover {
+                transform: none;
+            }
+
+            .btn:hover {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: none;
+            }
+
+            /* Add active states for touch */
+            .btn:active {
+                transform: scale(0.98);
+            }
+
+            .feature-card:active,
+            .course-card:active,
+            .category-card:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* Landscape Orientation for Mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding: 5rem 2rem 2rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-image {
+                max-width: 300px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-stats {
+                flex-direction: row;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar,
+            .mobile-menu,
+            .mobile-menu-btn,
+            .cta,
+            .newsletter {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 2rem;
+            }
+
+            body {
+                font-size: 12pt;
             }
         }
     </style>
@@ -979,10 +3056,11 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#features">Features</a></li>
                 <li><a href="#courses">Courses</a></li>
                 <li><a href="#materials">Materials</a></li>
-                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#instructors">Instructors</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
             <div class="nav-buttons">
                 <a href="#" class="btn btn-outline">Login</a>
@@ -994,17 +3072,27 @@
         </div>
     </nav>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <button class="mobile-close" id="mobileClose">
             <i class="fas fa-times"></i>
         </button>
+        <div class="mobile-menu-header">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                EduLearn
+            </a>
+        </div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
-            <li><a href="#features">Features</a></li>
             <li><a href="#courses">Courses</a></li>
             <li><a href="#materials">Materials</a></li>
-            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#instructors">Instructors</a></li>
+            <li><a href="#faq">FAQ</a></li>
         </ul>
         <div class="nav-buttons">
             <a href="#" class="btn btn-outline">Login</a>
@@ -1333,6 +3421,547 @@
         </div>
     </section>
 
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Browse by Category</h2>
+                <p>Explore our diverse range of course categories to find your perfect learning path.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon dev">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Development</h3>
+                    <p>150+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon design">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Design</h3>
+                    <p>80+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon business">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Business</h3>
+                    <p>95+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon marketing">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Marketing</h3>
+                    <p>60+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon data">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Science</h3>
+                    <p>45+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon language">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Languages</h3>
+                    <p>35+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon photo">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photography</h3>
+                    <p>25+ Courses</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon music">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Music</h3>
+                    <p>20+ Courses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="learning-path">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Your Learning Journey</h2>
+                <p>Follow our proven path to achieve your educational goals.</p>
+            </div>
+            <div class="path-timeline">
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>1. Explore</h3>
+                    <p>Browse courses and find what interests you</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>2. Enroll</h3>
+                    <p>Sign up and get instant access to content</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>3. Learn</h3>
+                    <p>Study at your own pace with expert guidance</p>
+                </div>
+                <div class="path-step">
+                    <div class="path-step-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>4. Achieve</h3>
+                    <p>Earn certificates and advance your career</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section class="instructors" id="instructors">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Meet Our Expert Instructors</h2>
+                <p>Learn from industry professionals with years of real-world experience.</p>
+            </div>
+            <div class="instructors-grid">
+                <div class="instructor-card">
+                    <div class="instructor-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Dr. James Wilson">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Dr. James Wilson</h3>
+                        <p class="role">Senior Software Engineer</p>
+                        <p>15+ years experience in web development and cloud architecture at Fortune 500 companies.</p>
+                        <div class="instructor-stats">
+                            <div>
+                                <strong>25</strong>
+                                <span>Courses</span>
+                            </div>
+                            <div>
+                                <strong>45K+</strong>
+                                <span>Students</span>
+                            </div>
+                            <div>
+                                <strong>4.9</strong>
+                                <span>Rating</span>
+                            </div>
+                        </div>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-globe"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="instructor-image">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Emily Chen">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Emily Chen</h3>
+                        <p class="role">Data Science Lead</p>
+                        <p>Machine learning expert with PhD from MIT. Previously at Tesla and OpenAI.</p>
+                        <div class="instructor-stats">
+                            <div>
+                                <strong>18</strong>
+                                <span>Courses</span>
+                            </div>
+                            <div>
+                                <strong>32K+</strong>
+                                <span>Students</span>
+                            </div>
+                            <div>
+                                <strong>4.8</strong>
+                                <span>Rating</span>
+                            </div>
+                        </div>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-globe"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="instructor-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Marcus Brown">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Marcus Brown</h3>
+                        <p class="role">UX Design Director</p>
+                        <p>Award-winning designer with 12+ years experience. Former design lead at Airbnb.</p>
+                        <div class="instructor-stats">
+                            <div>
+                                <strong>12</strong>
+                                <span>Courses</span>
+                            </div>
+                            <div>
+                                <strong>28K+</strong>
+                                <span>Students</span>
+                            </div>
+                            <div>
+                                <strong>4.9</strong>
+                                <span>Rating</span>
+                            </div>
+                        </div>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                            <a href="#"><i class="fas fa-globe"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stats-item">
+                <i class="fas fa-users"></i>
+                <div class="number" data-target="50000">50,000+</div>
+                <div class="label">Active Students</div>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="number" data-target="500">500+</div>
+                <div class="label">Total Courses</div>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <div class="number" data-target="100">100+</div>
+                <div class="label">Expert Instructors</div>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-globe-americas"></i>
+                <div class="number" data-target="150">150+</div>
+                <div class="label">Countries Reached</div>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-certificate"></i>
+                <div class="number" data-target="25000">25,000+</div>
+                <div class="label">Certificates Issued</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Choose Your Plan</h2>
+                <p>Flexible pricing options to fit your learning needs and budget.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <p class="price-desc">Perfect for exploring</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Access to 50+ free courses</li>
+                        <li><i class="fas fa-check"></i> Basic study materials</li>
+                        <li><i class="fas fa-check"></i> Community forum access</li>
+                        <li><i class="fas fa-check"></i> Mobile app access</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Certificate of completion</li>
+                        <li class="disabled"><i class="fas fa-times"></i> 1-on-1 mentorship</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started Free</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Pro</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <p class="price-desc">Best for serious learners</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited course access</li>
+                        <li><i class="fas fa-check"></i> All study materials</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Offline downloads</li>
+                        <li><i class="fas fa-check"></i> Certificates included</li>
+                        <li class="disabled"><i class="fas fa-times"></i> 1-on-1 mentorship</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Start 7-Day Free Trial</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <p class="price-desc">For teams and organizations</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Pro</li>
+                        <li><i class="fas fa-check"></i> Team management dashboard</li>
+                        <li><i class="fas fa-check"></i> Custom learning paths</li>
+                        <li><i class="fas fa-check"></i> Analytics & reporting</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section class="events" id="events">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Upcoming Events & Webinars</h2>
+                <p>Join live sessions with industry experts and expand your knowledge.</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">20</span>
+                        <span class="month">Dec</span>
+                    </div>
+                    <div class="event-info">
+                        <h4>Introduction to AI & Machine Learning</h4>
+                        <p>Discover the fundamentals of AI and how it's transforming industries.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 2:00 PM EST</span>
+                            <span><i class="fas fa-users"></i> 500 spots</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">22</span>
+                        <span class="month">Dec</span>
+                    </div>
+                    <div class="event-info">
+                        <h4>Building Your First React Application</h4>
+                        <p>Hands-on workshop to build a complete React app from scratch.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 10:00 AM EST</span>
+                            <span><i class="fas fa-users"></i> 200 spots</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">28</span>
+                        <span class="month">Dec</span>
+                    </div>
+                    <div class="event-info">
+                        <h4>Career Growth in Tech: Panel Discussion</h4>
+                        <p>Industry leaders share insights on advancing your tech career.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 4:00 PM EST</span>
+                            <span><i class="fas fa-users"></i> 1000 spots</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Preview Section -->
+    <section class="blog-preview" id="blog">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Latest from Our Blog</h2>
+                <p>Stay updated with the latest trends, tips, and insights in education and technology.</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 10, 2025</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3>10 Best Practices for Online Learning Success</h3>
+                        <p>Discover proven strategies to maximize your online learning experience and achieve your goals faster.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 8, 2025</span>
+                            <span><i class="fas fa-clock"></i> 7 min read</span>
+                        </div>
+                        <h3>Top Programming Languages to Learn in 2026</h3>
+                        <p>Explore the most in-demand programming languages that will dominate the tech industry next year.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 5, 2025</span>
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3>How to Build a Successful Study Routine</h3>
+                        <p>Learn how to create an effective study schedule that fits your lifestyle and boosts productivity.</p>
+                        <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Earn Badges & Achievements</h2>
+                <p>Unlock rewards as you progress through your learning journey.</p>
+            </div>
+            <div class="badges-grid">
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Quick Starter</h4>
+                    <p>Complete first course</p>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h4>On Fire</h4>
+                    <p>7-day learning streak</p>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Knowledge Seeker</h4>
+                    <p>Complete 10 courses</p>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h4>Master Learner</h4>
+                    <p>Earn 5 certificates</p>
+                </div>
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Elite Member</h4>
+                    <p>Top 1% of learners</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our platform and courses.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <span>How do I get started with EduLearn?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Getting started is easy! Simply create a free account, browse our course catalog, and enroll in any course that interests you. You can start learning immediately with our free courses or upgrade to a Pro plan for unlimited access.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are the certificates recognized by employers?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our certificates are recognized by thousands of companies worldwide. Each certificate includes a unique verification link that employers can use to verify your achievement. Many of our learners have successfully used their certificates to land jobs and promotions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I access courses on mobile devices?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! EduLearn is fully responsive and works on all devices. We also have dedicated iOS and Android apps that allow you to download courses for offline viewing. Learn anytime, anywhere!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is your refund policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day money-back guarantee on all paid plans. If you're not satisfied with your subscription, simply contact our support team within 30 days of purchase for a full refund, no questions asked.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you offer team or corporate plans?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our Enterprise plan is designed for teams and organizations. It includes a management dashboard, custom learning paths, progress tracking, and dedicated support. Contact our sales team for a customized quote based on your team size.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How often is new content added?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We add new courses and update existing content regularly. On average, we release 10-15 new courses every month across various categories. Our instructors also update their courses to reflect the latest industry trends and best practices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners">
+        <h3>Trusted by Leading Companies</h3>
+        <div class="partners-logos">
+            <i class="fab fa-google"></i>
+            <i class="fab fa-microsoft"></i>
+            <i class="fab fa-amazon"></i>
+            <i class="fab fa-apple"></i>
+            <i class="fab fa-meta"></i>
+            <i class="fab fa-spotify"></i>
+            <i class="fab fa-slack"></i>
+            <i class="fab fa-adobe"></i>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter and get the latest courses, tips, and exclusive offers delivered to your inbox.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="cta">
         <div class="section-container">
@@ -1410,23 +4039,27 @@
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileClose = document.getElementById('mobileClose');
+        const mobileOverlay = document.getElementById('mobileOverlay');
 
-        mobileMenuBtn.addEventListener('click', () => {
+        function openMobileMenu() {
             mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
-        });
+        }
 
-        mobileClose.addEventListener('click', () => {
+        function closeMobileMenu() {
             mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
             document.body.style.overflow = '';
-        });
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
 
         // Close mobile menu when clicking on links
         mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            });
+            link.addEventListener('click', closeMobileMenu);
         });
 
         // Smooth scroll for anchor links
@@ -1504,6 +4137,57 @@
         if (heroStats) {
             statsObserver.observe(heroStats);
         }
+
+        // FAQ Toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked one if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Animate additional sections
+        document.querySelectorAll('.category-card, .instructor-card, .pricing-card, .event-card, .blog-card, .badge-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            if (email) {
+                alert('Thank you for subscribing! You will receive updates at: ' + email);
+                e.target.reset();
+            }
+        });
+
+        // Enroll button click handlers
+        document.querySelectorAll('.btn-enroll').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Redirecting to enrollment page...');
+            });
+        });
+
+        // Category card click handlers
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.querySelector('h3').textContent;
+                alert('Browsing ' + category + ' courses...');
+            });
+        });
     </script>
 </body>
 </html>
